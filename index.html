@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ad Test</title>
+
+<!-- OneClickAds Script -->
+<script src="https://js.onclckvd.com/in-stream-ad-admanager/tma.js"></script>
+
+<script>
+let showAdFunction = null;
+
+// Initialize OneClickAds
+window.initCdTma?.({ id: '429728' })
+.then(show => {
+    showAdFunction = show;
+    console.log("OneClickAds Ready");
+})
+.catch(e => console.log("Ad Init Error:", e));
+
+// Show Ad
+function watchAd(){
+    if(showAdFunction){
+        showAdFunction()
+        .then(()=>console.log("Ad Played"))
+        .catch(e=>console.log("Ad Error:", e));
+    }else{
+        console.log("Ad not ready yet");
+    }
+}
+
+// Auto Ads (20 sec)
+let autoInterval;
+
+function startAutoAds(){
+    autoInterval = setInterval(()=>{
+        watchAd();
+    },20000);
+
+    console.log("Auto Ads Started");
+}
+
+function stopAutoAds(){
+    clearInterval(autoInterval);
+    console.log("Auto Ads Stopped");
+}
+</script>
+
+</head>
+
+<body>
+
+<h2>OneClickAds Test</h2>
+
+<button onclick="watchAd()">Watch Ad</button>
+
+<br><br>
+
+<button onclick="startAutoAds()">Start Auto Ads (20s)</button>
+
+<br><br>
+
+<button onclick="stopAutoAds()">Stop Auto Ads</button>
+
+</body>
+</html>
